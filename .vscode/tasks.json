@@ -5,7 +5,10 @@
 			"type": "shell",
 			"command": "python tools/build_bt.py",
 			"group": "build",
-			"presentation": { "reveal": "silent", "panel": "shared" },
+			"presentation": {
+				"reveal": "silent",
+				"panel": "shared"
+			},
 			"label": "Compile BT Trees"
 		},
 		{
@@ -234,6 +237,14 @@
 			"problemMatcher": ["$tsc", "$eslint-stylish"],
 			"group": "build",
 			"label": "tgui: rebuild tgfont"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"group": "clean",
+			"problemMatcher": [],
+			"label": "npm: install",
+			"detail": "install dependencies from package"
 		}
 	]
 }
