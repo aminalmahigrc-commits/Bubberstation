@@ -398,7 +398,7 @@
 	required_components = list(
 		"north" = /obj/item/glassblowing/glass_globe,
 		"south" = /obj/item/crusher_trophy/watcher_wing
-		"east" = /obj/item/organ/monster_core/regenerative_core,
+	    "east" = /obj/item/organ/monster_core/regenerative_core,
 		"west" = /obj/item/organ/monster_core/regenerative_core,
 	)
 	consumed_components = list(
