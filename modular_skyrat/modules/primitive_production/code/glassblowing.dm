@@ -26,6 +26,7 @@
 		/obj/item/reagent_containers/cup/bowl/blowing_glass,
 		/obj/item/reagent_containers/cup/beaker/large/blowing_glass,
 		/obj/item/plate/blowing_glass
+		/obj/item/glassblowing/glass_orb
 	)
 
 /datum/export/glassblowing/sell_object(obj/O, datum/export_report/report, dry_run, apply_elastic = FALSE) //I really dont want them to feel gimped
@@ -34,6 +35,11 @@
 /obj/item/glassblowing/glass_lens
 	name = "glass lens"
 	desc = "A convex glass lens that would make an excellent magnifying glass if it were attached to a handle."
+	icon_state = "glass_lens"
+
+/obj/item/glassblowing/glass_orb
+	name = "glass orb"
+	desc = "A peculiar glass orb, what purpose could it serve?"
 	icon_state = "glass_lens"
 
 /obj/item/reagent_containers/cup/bowl/blowing_glass
@@ -266,6 +272,9 @@
 			if("Bottle")
 				glass.chosen_item = /obj/item/reagent_containers/cup/glass/bottle/small
 				glass.steps_remaining = list(blow=3,spin=2,paddle=3,shear=0,jacks=0) //blowing, spinning, paddling
+			if("Orb")
+				glass.chosen_item = /obj/item/glassblowing/glass_orb
+				glass.steps_remaining = list(blow=6,spin=3,paddle=0,shear=0,jacks=0) //blowing, spinning
 	else
 		switch(action)
 			if("Blow")
