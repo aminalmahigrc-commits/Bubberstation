@@ -115,6 +115,12 @@ export const GlassBlowing = (props) => {
                   disabled={inUse}
                   onClick={() => act('Bottle')}
                 />
+                <Button
+                  content="Orb"
+                  tooltipPosition="bottom"
+                  disabled={inUse}
+                  onClick={() => act('Lens')}
+                />
               </Stack.Item>
             </Stack>
           </Section>
