@@ -392,20 +392,22 @@
 	find_animal.revive(HEAL_ALL)
 	return TRUE
 
-/datum/ash_ritual/create_scrying_orb
-	name = "Create scrying orb"
-	desc = "Creates a scrying orb, able to track and monitor those bound to it by blood from afar, so long as a storm doesn't interfere."
+/datum/ash_ritual/summon_scrying_orb
+	name = "summon scrying orb"
+	desc = "Creates a scrying orb, able to track and monitor those bound to it by blood from afar, so long as a familiar storm doesn't interfere."
 	required_components = list(
 		"north" = /obj/item/glassblowing/glass_globe,
-		"south" = /obj/item/crusher_trophy/watcher_wing
+		"south" = /obj/item/crusher_trophy/watcher_wing,
 	    "east" = /obj/item/organ/monster_core/regenerative_core,
 		"west" = /obj/item/organ/monster_core/regenerative_core,
 	)
 	consumed_components = list(
 		/obj/item/glassblowing/glass_globe,
 		/obj/item/organ/monster_core/regenerative_core,
-		/obj/item/crusher_trophy/watcher_wing
+		/obj/item/crusher_trophy/watcher_wing,
 	)
 	ritual_success_items = list(
 		/obj/item/pinpointer/crew,
 	)
+
+
