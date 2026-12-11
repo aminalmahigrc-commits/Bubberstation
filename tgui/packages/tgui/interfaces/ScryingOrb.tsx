@@ -39,12 +39,9 @@ export const ScryingOrb = (props, context) => {
                     }
                   />
 
-                  {entry.pending_delete && (
-                    <Button
-                      content="Cancel"
-                      onClick={() => act('cancel_delete')}
-                    />
-                  )}
+                  {entry.pending_delete ? (
+                    <Button onClick={() => act('cancel_delete')}>Cancel</Button>
+                  ) : null}
                 </LabeledList.Item>
               ))}
             </LabeledList>
