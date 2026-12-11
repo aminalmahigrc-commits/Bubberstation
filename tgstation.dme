@@ -7780,6 +7780,7 @@
 #include "modular_skyrat\modules\ashwalkers\code\effects\ash_rituals.dm"
 #include "modular_skyrat\modules\ashwalkers\code\effects\ash_rune.dm"
 #include "modular_skyrat\modules\ashwalkers\code\items\ash_centrifuge.dm"
+#include "modular_skyrat\modules\ashwalkers\code\items\ash_scrying.dm"
 #include "modular_skyrat\modules\ashwalkers\code\items\ash_seedmesh.dm"
 #include "modular_skyrat\modules\ashwalkers\code\items\ash_surgery.dm"
 #include "modular_skyrat\modules\ashwalkers\code\items\ash_tool.dm"
@@ -10813,4 +10814,5 @@
 #include "modular_zubbers\modules\taur_mechanics\taur_clothing_offset.dm"
 #include "modular_zubbers\modules\voskhod\code\mod_suit.dm"
 #include "modular_zubbers\modules\wood_walls\code\new_floors.dm"
+#include "modular_skyrat\modules\ashwalkers\code\items\ash_scrying.dm"
 // END_INCLUDE

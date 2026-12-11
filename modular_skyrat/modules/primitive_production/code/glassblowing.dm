@@ -25,8 +25,8 @@
 		/obj/item/glassblowing/glass_globe,
 		/obj/item/reagent_containers/cup/bowl/blowing_glass,
 		/obj/item/reagent_containers/cup/beaker/large/blowing_glass,
-		/obj/item/plate/blowing_glass
-		/obj/item/glassblowing/glass_orb
+		/obj/item/plate/blowing_glass,
+		/obj/item/glassblowing/glass_orb,
 	)
 
 /datum/export/glassblowing/sell_object(obj/O, datum/export_report/report, dry_run, apply_elastic = FALSE) //I really dont want them to feel gimped
@@ -40,7 +40,7 @@
 /obj/item/glassblowing/glass_orb
 	name = "glass orb"
 	desc = "A peculiar glass orb, what purpose could it serve?"
-	icon_state = "glass_lens"
+	icon_state = "glass_globe"
 
 /obj/item/reagent_containers/cup/bowl/blowing_glass
 	name = "glass bowl"

@@ -119,7 +119,7 @@ export const GlassBlowing = (props) => {
                   content="Orb"
                   tooltipPosition="bottom"
                   disabled={inUse}
-                  onClick={() => act('Lens')}
+                  onClick={() => act('Globe')}
                 />
               </Stack.Item>
             </Stack>
