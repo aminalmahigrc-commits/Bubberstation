@@ -1,18 +1,21 @@
 /obj/item/ashen_scrying_orb
-	name = " Ashen Scrying Orb"
-	desc = "A peculiar glass orb, that seems to stare back at you. It can be used on somebody to bind them to it, allowing it's wielder to both scry on them from afar, and track them. Storms may interfere with it's sight."
-icon = 'modular_skyrat/modules/primitive_production/icons/prim_fun.dmi'
-icon_state = "glass_globe"
+	name = "Ashen Scrying Orb"
+	desc = "A peculiar glass orb that seems to stare back at you. It can be used on somebody to bind them to it, allowing its wielder to scry on them from afar and track them. Storms may interfere with its sight."
+	icon = 'modular_skyrat/modules/primitive_production/icons/prim_fun.dmi'
+	icon_state = "glass_globe"
 	slot_flags = ITEM_SLOT_BELT
 	w_class = WEIGHT_CLASS_SMALL
 	lefthand_file = 'icons/mob/inhands/items/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/items/devices_righthand.dmi'
 	throw_speed = 3
 	throw_range = 7
-var/list/bound_minds = list()
-var/datum/mind/selected_mind
-var/datum/mind/pending_delete_mind
-/obj/item/scrying_orb/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
+
+
+
+	var/list/bound_minds = list()
+	var/datum/mind/selected_mind
+	var/datum/mind/pending_delete_mind
+/obj/item/ashen_scrying_orb/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
 	. = ..()
 
 
@@ -21,7 +24,7 @@ var/datum/mind/pending_delete_mind
 
 
 	var/mob/living/target_mob = target
-	var/datum/mind/target_mind = target_mob.mind,
+	var/datum/mind/target_mind = target_mob.mind
 
 	if(!target_mind)
 		to_chat(user, span_warning("The orb remains silent. This being has no soul to bind."))
@@ -50,22 +53,22 @@ var/datum/mind/pending_delete_mind
 
 
 	if(target_mind in bound_minds)
-	to_chat(user, span_warning("This soul is already bound to the orb."))
-	return
+		to_chat(user, span_warning("This soul is already bound to the orb."))
+		return
 
+	bound_minds += target_mind
 
-bound_minds += target_mind
-to_chat(user, span_notice("You feel the orb resonate as the soul becomes bound to it."))
-to_chat(target_mob, span_notice("You feel your soul become bound to the Scrying Orb."))
+	to_chat(user, span_notice("You feel the orb resonate as the soul becomes bound to it."))
+	to_chat(target_mob, span_notice("You feel your soul become bound to the Scrying Orb."))
 
-/obj/item/scrying_orb/ui_interact(mob/user, datum/tgui/ui)
+/obj/item/ashen_scrying_orb/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 
 	if(!ui)
 		ui = new(user, src, "ScryingOrb")
 		ui.open()
 
-/obj/item/scrying_orb/ui_data(mob/user)
+/obj/item/ashen_scrying_orb/ui_data(mob/user)
 	var/list/data = list()
 	data["targets"] = list()
 
@@ -82,7 +85,7 @@ to_chat(target_mob, span_notice("You feel your soul become bound to the Scrying 
 		data["targets"] += list(target_data)
 
 	return data
-	/obj/item/scrying_orb/proc/find_bound_mind(target_ref)
+/obj/item/ashen_scrying_orb/proc/find_bound_mind(target_ref)
 	if(!target_ref)
 		return null
 
@@ -94,7 +97,7 @@ to_chat(target_mob, span_notice("You feel your soul become bound to the Scrying 
 			return M
 
 	return null
-	/obj/item/scrying_orb/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+/obj/item/ashen_scrying_orb/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 
 	if(.)

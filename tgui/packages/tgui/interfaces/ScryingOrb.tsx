@@ -1,9 +1,9 @@
+import { Button, LabeledList, Section } from 'tgui-core/components';
 import { useBackend } from '../backend';
-import { Button, LabeledList, Section } from '../components';
 import { Window } from '../layouts';
 
 export const ScryingOrb = (props, context) => {
-  const { act, data } = useBackend(context);
+  const { act, data } = useBackend();
   const { targets = [] } = data;
 
   return (
@@ -13,10 +13,7 @@ export const ScryingOrb = (props, context) => {
           {targets.length ? (
             <LabeledList>
               {targets.map((entry) => (
-                <LabeledList.Item
-                  key={entry.ref}
-                  label={entry.name}
-                >
+                <LabeledList.Item key={entry.ref} label={entry.name}>
                   <Button
                     content={entry.selected ? 'Selected' : 'Select'}
                     onClick={() =>
@@ -28,9 +25,7 @@ export const ScryingOrb = (props, context) => {
 
                   <Button
                     content={
-                      entry.pending_delete
-                        ? 'Confirm Deletion'
-                        : 'Delete'
+                      entry.pending_delete ? 'Confirm Deletion' : 'Delete'
                     }
                     onClick={() =>
                       act(
@@ -39,7 +34,7 @@ export const ScryingOrb = (props, context) => {
                           : 'request_delete',
                         {
                           target_ref: entry.ref,
-                        }
+                        },
                       )
                     }
                   />
@@ -59,10 +54,7 @@ export const ScryingOrb = (props, context) => {
         </Section>
 
         <Section>
-          <Button
-            content="Close Window"
-            onClick={() => act('close')}
-          />
+          <Button content="Close Window" onClick={() => act('close')} />
         </Section>
       </Window.Content>
     </Window>
