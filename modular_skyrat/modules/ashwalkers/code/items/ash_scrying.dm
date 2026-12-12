@@ -15,6 +15,8 @@
 	var/list/bound_minds = list()
 	var/datum/mind/selected_mind
 	var/datum/mind/pending_delete_mind
+	var/mob/scrying_user
+	var/mob/living/scrying_target
 /obj/item/ashen_scrying_orb/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
 	. = ..()
 
@@ -84,6 +86,20 @@
 
 		data["targets"] += list(target_data)
 
+	if(selected_mind && !QDELETED(selected_mind) && (selected_mind in bound_minds))
+		data["selected_target_name"] = selected_mind.name
+	else
+		data["selected_target_name"] = null
+
+	var/mob/living/current_target = get_selected_target()
+
+	if(current_target)
+		data["can_scry"] = TRUE
+	else
+		data["can_scry"] = FALSE
+
+	data["is_scrying"] = (scrying_user == user)
+
 	return data
 /obj/item/ashen_scrying_orb/proc/find_bound_mind(target_ref)
 	if(!target_ref)
@@ -141,7 +157,88 @@
 		if("cancel_delete")
 			pending_delete_mind = null
 			. = TRUE
+		if("scry")
+			. = start_scrying(usr)
+
+		if("stop_scry")
+			. = stop_scrying(usr)
 
 		if("close")
 			ui.close()
 			. = TRUE
+/obj/item/ashen_scrying_orb/proc/get_selected_target()
+	if(!selected_mind || QDELETED(selected_mind))
+		return null
+
+	if(!(selected_mind in bound_minds))
+		return null
+
+	var/mob/living/target_body = selected_mind.current
+
+	if(!target_body || QDELETED(target_body))
+		return null
+
+	if(!target_body.client || target_body.stat == DEAD)
+		return null
+
+		return target_body
+/obj/item/ashen_scrying_orb/proc/start_scrying(mob/user)
+	if(!user || QDELETED(user) || !user.client)
+		return FALSE
+
+	if(!user.is_holding(src))
+		to_chat(user, span_warning("You need to hold the orb to use its sight."))
+		return FALSE
+
+
+	if(scrying_user && scrying_user != user && scrying_user.client)
+		to_chat(user, span_warning("Someone else is already using the orb's sight."))
+		return FALSE
+
+
+	var/mob/living/target_body = get_selected_target()
+
+	if(!target_body)
+		to_chat(user, span_warning("The orb cannot establish a connection to that soul."))
+		return FALSE
+
+	if(target_body == user)
+		to_chat(user, span_warning("You cannot scry upon yourself."))
+		return FALSE
+
+
+	scrying_user = user
+	scrying_target = target_body
+
+
+	user.reset_perspective(target_body)
+
+	to_chat(user, span_notice("The surface of the orb clears, revealing the world beyond."))
+
+	return TRUE
+
+
+/obj/item/ashen_scrying_orb/proc/stop_scrying(mob/user)
+	if(scrying_user != user)
+		return FALSE
+
+	if(user && user.client)
+		if(QDELETED(scrying_target) || user.client.eye == scrying_target)
+			user.reset_perspective()
+
+	scrying_user = null
+	scrying_target = null
+
+	to_chat(user, span_notice("The vision fades from the orb."))
+
+	return TRUE
+
+/obj/item/ashen_scrying_orb/Destroy()
+	if(scrying_user && scrying_user.client)
+		if(QDELETED(scrying_target) || scrying_user.client.eye == scrying_target)
+			scrying_user.reset_perspective()
+
+	scrying_user = null
+	scrying_target = null
+
+	return ..()
